@@ -1,10 +1,14 @@
-# X100T Film Lab · 胶片与宽幅试色
+# MooChrome · X100T · 胶片与宽幅试色
 
 *by moo*
 
 [English](README.md) · [离线试色页](index.html) · [真机记录](docs/field-notes.md) · [研究笔记](docs/research.md)
 
 用同一张照片比较七种色彩风格和七种画幅。打开页面，默认看到合成色卡上的 **5207 日光电影与 65:24 宽幅**。真机记录来自另一项测试，使用一台原厂固件为 1.11 的富士 X100T 和社区项目 [X100T-Custom v0.9.8](https://github.com/ierlu888-wq/X100T-Custom/releases/tag/v0.9.8) 原版发行包。
+
+![合成色卡对照，首行为输入，下面七行由网页试色模块计算。](docs/looks.svg)
+
+合成色卡对照，首行为输入，下面七行由网页试色模块计算。
 
 ## 下载后直接试色
 
@@ -41,6 +45,7 @@
 ```sh
 python3 build.py
 node tests/check.mjs
+node tools/chart.mjs
 ```
 
 如需统计自己的 JPEG，在 Python 环境安装 Pillow，将 PHOTO_FOLDER 换成单个照片目录。

@@ -1,10 +1,14 @@
-# X100T Film Lab
+# MooChrome · X100T
 
 *by moo*
 
 [简体中文](README.zh-CN.md) · [Offline workbench](index.html) · [Field notes](docs/field-notes.md) · [How it works](docs/research.md)
 
 Compare seven color treatments and wide crops on the same photo, offline. The default view pairs **5207 Daylight with 65:24** on a synthetic chart. The separate field study covers 34 JPEGs from one Fujifilm X100T running factory firmware 1.11 with the community [X100T-Custom v0.9.8](https://github.com/ierlu888-wq/X100T-Custom/releases/tag/v0.9.8) release.
+
+![Synthetic chart. The first row is the input. The next seven rows come from the offline workbench.](docs/looks.svg)
+
+Synthetic chart. The first row is the input. The next seven rows come from the offline workbench.
 
 ## Try it locally
 
@@ -40,6 +44,7 @@ The checked-in page runs directly. To rebuild, use Python 3.9+ and Zig 0.14.1 on
 ```sh
 python3 build.py
 node tests/check.mjs
+node tools/chart.mjs
 ```
 
 For optional JPEG checks, install Pillow in a Python environment, then run the commands below. Replace PHOTO_FOLDER with one folder of JPEGs.
