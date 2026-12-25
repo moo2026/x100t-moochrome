@@ -24,19 +24,21 @@ function grade(film) {
 }
 const rows = [samples,...profiles.map((_,i)=>grade(i+1))];
 assert.equal(new Set(rows.map(row=>row.join())).size,8);
+// Keep profile order aligned with the selector. Abbreviate long names for phones.
+const labels = ['INPUT', 'REALA ACE', 'Classic Neg.', 'Nostalgic Neg.', '800T', 'GR Positive', 'GR Negative', '5207'];
+assert.equal(labels.length,rows.length);
 const svg = [
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 524" width="1120" height="524">',
-  '<title>MooChrome — input and seven WebAssembly outputs on a synthetic chart</title>',
-  '<rect width="1120" height="524" fill="#161b19"/>',
-  '<g font-family="system-ui,sans-serif" fill="#f3f1e6">',
-  '<text x="32" y="49" font-size="30" font-weight="650">MooChrome</text>',
-  '<text x="1088" y="46" text-anchor="end" fill="#bcc8bd" font-size="15" letter-spacing="2">X100T  /  SYNTHETIC COLOR STUDY</text>'
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 492" width="1120" height="492">',
+  '<title>MooChrome — synthetic input and seven WebAssembly outputs</title>',
+  '<desc>Sixteen matching samples per row. Strength 100%, contrast 0, grain 0.</desc>',
+  '<rect width="1120" height="492" fill="#000"/>',
+  '<g font-family="Helvetica Neue,Arial,sans-serif" font-size="26" font-weight="bold">'
 ];
 for (let row=0;row<rows.length;row++) {
-  const y = 79 + 48*row + (row?10:0);
-  const name = row ? profiles[row-1].name : 'INPUT';
-  svg.push('<text x="32" y="'+(y+27)+'" font-size="17" fill="'+(row?'#f3f1e6':'#efc177')+'">'+name+'</text>');
-  rows[row].forEach((color,col)=>svg.push('<rect x="'+(241+53*col)+'" y="'+y+'" width="50" height="44" fill="'+color+'"/>'));
+  const y = 28 + 53*row + (row?16:0);
+  const ink = row ? '#f8f7ef' : '#ff995f';
+  svg.push('<text x="30" y="'+(y+33)+'" fill="'+ink+'">'+labels[row]+'</text>');
+  rows[row].forEach((color,col)=>svg.push('<rect x="'+(230+54*col)+'" y="'+y+'" width="51" height="49" fill="'+color+'"/>'));
 }
-svg.push('<text x="32" y="503" font-size="15" fill="#bcc8bd">Neutral base  /  Strength 100%  /  Contrast 0  /  Grain 0</text>','</g>','</svg>');
+svg.push('</g>','</svg>');
 writeFileSync(file('docs/looks.svg'),svg.join('\n')+'\n');
