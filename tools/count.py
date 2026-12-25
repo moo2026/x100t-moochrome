@@ -1,4 +1,6 @@
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-FileCopyrightText: 2026 moo
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
+# See ../LICENSE-MITNC-1.0
 """Summarize a single directory of JPEGs without printing free-form metadata."""
 from collections import Counter
 import csv
