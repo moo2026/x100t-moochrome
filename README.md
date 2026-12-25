@@ -1,43 +1,56 @@
-# MooChrome · X100T
+![MooChrome by moo — Fujifilm X100T top and rear views, with Fn1, the power switch and rear dial highlighted. The LCD shows an illustrated 65:24 sunset.](docs/cover.svg)
 
-*by moo*
+**[简体中文](README.zh-CN.md)**　·　**[Download ZIP](https://github.com/moo2026/x100t-moochrome/archive/refs/heads/main.zip)**　·　[Single HTML file](index.html)　·　[Field notes](docs/field-notes.md)　·　[Research](docs/research.md)
 
-[简体中文](README.zh-CN.md) · [Offline workbench](index.html) · [Field notes](docs/field-notes.md) · [How it works](docs/research.md)
+**MooChrome** is an offline film preview for the Fujifilm X100T. Try seven looks on one photo, frame a 65:24 panorama and save up to 32 recipes. Your photos stay in the browser.
 
-Compare seven color treatments and wide crops on the same photo, offline. The default view pairs **5207 Daylight with 65:24** on a synthetic chart. The separate field study covers 34 JPEGs from one Fujifilm X100T running factory firmware 1.11 with the community [X100T-Custom v0.9.8](https://github.com/ierlu888-wq/X100T-Custom/releases/tag/v0.9.8) release.
+The cover maps the [X100T controls](https://fujifilm-dsc.com/en/manual/x100t/parts/parts_camera/index.html). The workbench runs without a camera, SD card or firmware installation.
 
-![Synthetic chart. The first row is the input. The next seven rows come from the offline workbench.](docs/looks.svg)
+## Try a 65:24 crop
 
-Synthetic chart. The first row is the input. The next seven rows come from the offline workbench.
+1. **Open the workbench.** Unzip the download and open `index.html` in Chrome. For the single-file version, open [index.html](index.html) on GitHub and choose **Download raw file**.
+2. **Pick a frame.** Start with the built-in chart or click **打开本地照片** to load a JPEG or PNG. The default pairs **5207 Daylight** with **65:24**. Switch to **经典负片** (Classic Neg.) to compare the same scene.
+3. **Check the edges.** Click **看裁切成片** for a cropped preview and **导出 JPEG** to save a copy. Hiding the mask leaves the selected crop in place.
 
-## Try it locally
+<details>
+<summary><strong>All seven formats, image sizing and recipe backups</strong></summary>
 
-1. Open [index.html](index.html) on GitHub, choose **Download raw file**, and open the saved HTML in Chrome. The page includes its own WebAssembly module. No server or build is required.
-2. Use the chart or choose **打开本地照片** to load a JPEG or PNG. Other aspect ratios are center-cropped to landscape 3:2 first, up to 4896 × 3264. Your photo stays in the browser.
-3. Choose **胶片风格** (look) and the aspect ratio. Adjust **调色强度** (strength), **对比度** (contrast) and **颗粒** (grain). Hold **按住看半按遮幅** to inspect the simulated half-press mask. Toggle **看裁切成片** to preview the crop.
-4. Choose **导出 JPEG** to save a new image. Turning off **取景遮幅** hides the overlay only. The selected crop still applies. The export omits the source EXIF. Check the image itself for private details before sharing.
+**Formats**　3:2 · 65:24 · 4:3 · 5:4 · 17:6 · 2.35:1 · 7:6
 
-| Look menu, in order | Crop menu, in order |
-|---|---|
-| REALA ACE, Classic Neg., Nostalgic Neg., 800T Neon Night, GR Positive, GR Negative, 5207 Daylight | 3:2, 65:24, 4:3, 5:4, 17:6, 2.35:1, 7:6 |
+The workbench first centers the image in a landscape 3:2 frame up to 4896 × 3264. Portrait photos lose much of the top and bottom. Full-size export can differ from the scaled preview by a few pixels. JPEG export omits the source EXIF. Check the visible image for private details before sharing.
 
-**Recipes** — Pick R01–R32 and choose 保存 (save), 读取 (load) or 删除 (delete). Use 备份配方库 to export an XC01 backup before moving the HTML file or switching browsers. 导入配方库 replaces the entire library after confirmation. XC01 is specific to this workbench. Keep it separate from camera settings.
+**Controls**　Adjust strength (调色强度), contrast (对比度) and grain (颗粒). Hold 按住看半按遮幅 to simulate a half-press. The mask stays out of the exported pixels.
 
-The preview approximates published matrix adjustments on a neutral base. In-camera tone curves, exposure and white balance can all change the result. Preview rounding can differ by a few pixels from the full export. The repository contains no camera firmware or installer.
+**Recipes**　Choose R01–R32, then 保存 (save), 读取 (load) or 删除 (delete). Back up with 备份配方库 before moving the HTML file or switching browsers. 导入配方库 replaces all 32 slots after confirmation. The XC01 backup works only in MooChrome.
 
-## What the camera recorded
+</details>
 
-| Main JPEG | Files | EXIF dimensions agree | Recipe comments |
-|---|---:|---:|---:|
-| 3:2 · 4896 × 3264 | 2 | 2 | 0 |
-| 65:24 · 4896 × 1808 | 6 | 6 | 0 |
-| 2.35:1 · 4896 × 2080 | 26 | 26 | 26 |
+## Seven looks, one chart
 
-All 26 tagged files were from the last batch, all in **Manual** mode, covering 14 labels. The batches used different settings. The data cannot establish a relationship between aspect ratio and tagging. A tag documents a selection, not the magnitude of a color shift. Numbered camera recipes and video remain unverified.
+Read down each column to compare the same color. The first row shows the synthetic input. MooChrome rendered the other seven at **100% strength, zero contrast adjustment and zero grain**.
 
-See [batch counts](data/batches.csv), [look counts](data/looks.csv) and the [repeatable check](docs/field-notes.md). Only aggregates are published.
+![Sixteen samples per row, from the input through REALA ACE, Classic Neg., Nostalgic Neg., 800T Neon Night, GR Positive, GR Negative and 5207 Daylight.](docs/looks.svg)
 
-## Build and test
+The preview applies published color adjustments to a neutral base. In-camera tone curves, exposure and white balance can change the result. [How the color model works](docs/research.md)
+
+## Field notes · 34 JPEGs
+
+One **X100T running 1.11** captured these shots with the unmodified [X100T-Custom v0.9.8](https://github.com/ierlu888-wq/X100T-Custom/releases/tag/v0.9.8) community release. This separate test checked the camera's JPEG dimensions and recipe tags.
+
+| Frame | Main JPEG | EXIF size matches | Recipe tags |
+|:---|---:|---:|---:|
+| 3:2 | 4896 × 3264 | 2 / 2 | 0 / 2 |
+| 65:24 | 4896 × 1808 | 6 / 6 | 0 / 6 |
+| 2.35:1 | 4896 × 2080 | 26 / 26 | 26 / 26 |
+
+All 26 tagged shots came from the last batch and carried **14 distinct labels**, all in Manual mode. Settings varied by batch, so the counts cannot isolate the effect of aspect ratio. Tags record settings, not color accuracy. Numbered camera presets and video remain unverified.
+
+[Repeat the check](docs/field-notes.md)　·　[Batch counts](data/batches.csv)　·　[Label counts](data/looks.csv)
+
+## Tools and credits
+
+<details>
+<summary><strong>Rebuild the offline page, run tests or check your own JPEGs</strong></summary>
 
 The checked-in page runs directly. To rebuild, use Python 3.9+ and Zig 0.14.1 on PATH (or set ZIG to the executable). Node.js 18+ runs the tests with no npm packages.
 
@@ -55,7 +68,7 @@ python3 tests/count_test.py
 python3 tools/count.py PHOTO_FOLDER
 ```
 
-## Sources and license
+</details>
 
 The [research notes](docs/research.md) credit [X100T-Custom](https://github.com/ierlu888-wq/X100T-Custom) for profile parameters and [X100T-Progress](https://github.com/brycej42/X100T-Progress) for crop geometry. The offline workbench, recipe format and field summaries are maintained here. Independent community research, unaffiliated with Fujifilm.
 
