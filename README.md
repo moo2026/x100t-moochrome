@@ -57,4 +57,11 @@ python3 tools/count.py PHOTO_FOLDER
 
 ## Sources and license
 
-The [research notes](docs/research.md) credit [X100T-Custom](https://github.com/ierlu888-wq/X100T-Custom) for profile parameters and [X100T-Progress](https://github.com/brycej42/X100T-Progress) for crop geometry. The offline workbench, recipe format and field summaries are maintained here. Independent community research, unaffiliated with Fujifilm. Distributed under [GPL-2.0-or-later](LICENSE).
+The [research notes](docs/research.md) credit [X100T-Custom](https://github.com/ierlu888-wq/X100T-Custom) for profile parameters and [X100T-Progress](https://github.com/brycej42/X100T-Progress) for crop geometry. The offline workbench, recipe format and field summaries are maintained here. Independent community research, unaffiliated with Fujifilm.
+
+### License by file
+
+* **[MIT + No Claude 1.0](LICENSE-MITNC-1.0)** (`LicenseRef-MITNC-1.0`) covers the independent [JPEG counter](tools/count.py), [counter test](tests/count_test.py), [field report](docs/field-notes.md) and the compilation of [batch](data/batches.csv) and [look](data/looks.csv) statistics, to the extent protected by copyright. This is a source-available license. Section 2 identifies the excluded parties and preserves independent users’ choice of tools.
+* **[GPL-2.0-or-later](LICENSE)** continues to cover the workbench, its source and build script, and all other project files unless expressly marked otherwise. The MITNC exclusion does not apply to GPL material.
+
+Earlier copies retain the license under which they were distributed. The [MITNC-1.0 template](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE) is pinned to the No Claude edition.

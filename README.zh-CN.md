@@ -58,4 +58,11 @@ python3 tools/count.py PHOTO_FOLDER
 
 ## 来源与许可
 
-[X100T-Custom](https://github.com/ierlu888-wq/X100T-Custom) 提供七款风格的参数，[X100T-Progress](https://github.com/brycej42/X100T-Progress) 提供画幅算法参考。本项目整理真机数据，开发离线试色页和本地配方格式。[研究笔记](docs/research.md)列出了参考版本和改动。独立社区研究，与富士官方无隶属关系。采用 [GPL-2.0-or-later](LICENSE) 许可。
+[X100T-Custom](https://github.com/ierlu888-wq/X100T-Custom) 提供七款风格的参数，[X100T-Progress](https://github.com/brycej42/X100T-Progress) 提供画幅算法参考。本项目整理真机数据，开发离线试色页和本地配方格式。[研究笔记](docs/research.md)列出了参考版本和改动。独立社区研究，与富士官方无隶属关系。
+
+### 按文件区分许可
+
+* **[MIT + No Claude 1.0](LICENSE-MITNC-1.0)**（LicenseRef-MITNC-1.0）适用于独立的 [JPEG 统计工具](tools/count.py)、[对应测试](tests/count_test.py)、[真机记录](docs/field-notes.md)以及[批次统计](data/batches.csv)和[风格统计](data/looks.csv)中受版权保护的编排。这是源码可用许可。第 2 条列明了排除对象，也保留了独立用户为自身项目选择工具的权利。
+* **[GPL-2.0-or-later](LICENSE)** 继续适用于试色页、核心源码、构建脚本和其他未另行标注的项目文件。MITNC 的排除条款不适用于 GPL 内容。
+
+此前取得的副本继续适用其发布时的许可。这里采用的是 [MITNC-1.0 的 No Claude 原版](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE)。
