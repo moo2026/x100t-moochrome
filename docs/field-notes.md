@@ -1,5 +1,11 @@
 # Camera observations · 真机测试记录
 
+<!--
+SPDX-FileCopyrightText: 2026 moo
+SPDX-License-Identifier: LicenseRef-MITNC-1.0
+-->
+[MIT + No Claude 1.0](../LICENSE-MITNC-1.0) · © 2026 moo
+
 [English guide](../README.md) · [中文说明](../README.zh-CN.md) · [Batch CSV](../data/batches.csv) · [Label CSV](../data/looks.csv)
 
 One X100T, factory firmware 1.11, one 16 GB FAT32 card, unmodified [community v0.9.8 release](https://github.com/ierlu888-wq/X100T-Custom/releases/tag/v0.9.8). These field observations describe one setup. The release author describes a narrower 32 GB card scenario. This single result cannot establish which other cards will work.
