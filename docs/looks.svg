@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 524" width="1120" height="524">
+<title>MooChrome — input and seven WebAssembly outputs on a synthetic chart</title>
+<rect width="1120" height="524" fill="#161b19"/>
+<g font-family="system-ui,sans-serif" fill="#f3f1e6">
+<text x="32" y="49" font-size="30" font-weight="650">MooChrome</text>
+<text x="1088" y="46" text-anchor="end" fill="#bcc8bd" font-size="15" letter-spacing="2">X100T  /  SYNTHETIC COLOR STUDY</text>
+<text x="32" y="106" font-size="17" fill="#efc177">INPUT</text>
+<rect x="241" y="79" width="50" height="44" fill="#753f31"/>
+<rect x="294" y="79" width="50" height="44" fill="#d59570"/>
+<rect x="347" y="79" width="50" height="44" fill="#cf4944"/>
+<rect x="400" y="79" width="50" height="44" fill="#ee8827"/>
+<rect x="453" y="79" width="50" height="44" fill="#f2b226"/>
+<rect x="506" y="79" width="50" height="44" fill="#597448"/>
+<rect x="559" y="79" width="50" height="44" fill="#379452"/>
+<rect x="612" y="79" width="50" height="44" fill="#61c3b7"/>
+<rect x="665" y="79" width="50" height="44" fill="#7b9fbf"/>
+<rect x="718" y="79" width="50" height="44" fill="#4656b2"/>
+<rect x="771" y="79" width="50" height="44" fill="#9580a8"/>
+<rect x="824" y="79" width="50" height="44" fill="#664077"/>
+<rect x="877" y="79" width="50" height="44" fill="#129bb6"/>
+<rect x="930" y="79" width="50" height="44" fill="#c4c5c4"/>
+<rect x="983" y="79" width="50" height="44" fill="#494949"/>
+<rect x="1036" y="79" width="50" height="44" fill="#212121"/>
+<text x="32" y="164" font-size="17" fill="#f3f1e6">REALA ACE</text>
+<rect x="241" y="137" width="50" height="44" fill="#754134"/>
+<rect x="294" y="137" width="50" height="44" fill="#d49572"/>
+<rect x="347" y="137" width="50" height="44" fill="#ce4a45"/>
+<rect x="400" y="137" width="50" height="44" fill="#f08827"/>
+<rect x="453" y="137" width="50" height="44" fill="#f2b328"/>
+<rect x="506" y="137" width="50" height="44" fill="#597449"/>
+<rect x="559" y="137" width="50" height="44" fill="#389451"/>
+<rect x="612" y="137" width="50" height="44" fill="#60c2b5"/>
+<rect x="665" y="137" width="50" height="44" fill="#7b9fbf"/>
+<rect x="718" y="137" width="50" height="44" fill="#4657b3"/>
+<rect x="771" y="137" width="50" height="44" fill="#9581a7"/>
+<rect x="824" y="137" width="50" height="44" fill="#664177"/>
+<rect x="877" y="137" width="50" height="44" fill="#109ab6"/>
+<rect x="930" y="137" width="50" height="44" fill="#c5c5c5"/>
+<rect x="983" y="137" width="50" height="44" fill="#494949"/>
+<rect x="1036" y="137" width="50" height="44" fill="#212121"/>
+<text x="32" y="212" font-size="17" fill="#f3f1e6">CLASSIC Neg.</text>
+<rect x="241" y="185" width="50" height="44" fill="#783f34"/>
+<rect x="294" y="185" width="50" height="44" fill="#d79774"/>
+<rect x="347" y="185" width="50" height="44" fill="#d5464a"/>
+<rect x="400" y="185" width="50" height="44" fill="#f78628"/>
+<rect x="453" y="185" width="50" height="44" fill="#fab323"/>
+<rect x="506" y="185" width="50" height="44" fill="#587849"/>
+<rect x="559" y="185" width="50" height="44" fill="#339c4f"/>
+<rect x="612" y="185" width="50" height="44" fill="#58cdb3"/>
+<rect x="665" y="185" width="50" height="44" fill="#73a6c1"/>
+<rect x="718" y="185" width="50" height="44" fill="#3e5cb6"/>
+<rect x="771" y="185" width="50" height="44" fill="#9185ab"/>
+<rect x="824" y="185" width="50" height="44" fill="#644179"/>
+<rect x="877" y="185" width="50" height="44" fill="#04a6b5"/>
+<rect x="930" y="185" width="50" height="44" fill="#c1ccc8"/>
+<rect x="983" y="185" width="50" height="44" fill="#474b4a"/>
+<rect x="1036" y="185" width="50" height="44" fill="#202221"/>
+<text x="32" y="260" font-size="17" fill="#f3f1e6">NOSTALGIC Neg.</text>
+<rect x="241" y="233" width="50" height="44" fill="#78442f"/>
+<rect x="294" y="233" width="50" height="44" fill="#dc996c"/>
+<rect x="347" y="233" width="50" height="44" fill="#d14f3f"/>
+<rect x="400" y="233" width="50" height="44" fill="#f48f27"/>
+<rect x="453" y="233" width="50" height="44" fill="#f6ba28"/>
+<rect x="506" y="233" width="50" height="44" fill="#5d7448"/>
+<rect x="559" y="233" width="50" height="44" fill="#3c934f"/>
+<rect x="612" y="233" width="50" height="44" fill="#68bfae"/>
+<rect x="665" y="233" width="50" height="44" fill="#839eb3"/>
+<rect x="718" y="233" width="50" height="44" fill="#4c53a4"/>
+<rect x="771" y="233" width="50" height="44" fill="#9b819c"/>
+<rect x="824" y="233" width="50" height="44" fill="#6a416d"/>
+<rect x="877" y="233" width="50" height="44" fill="#1793ab"/>
+<rect x="930" y="233" width="50" height="44" fill="#ccc6b8"/>
+<rect x="983" y="233" width="50" height="44" fill="#4c4944"/>
+<rect x="1036" y="233" width="50" height="44" fill="#22211f"/>
+<text x="32" y="308" font-size="17" fill="#f3f1e6">800T NEON NIGHT</text>
+<rect x="241" y="281" width="50" height="44" fill="#724037"/>
+<rect x="294" y="281" width="50" height="44" fill="#ce967b"/>
+<rect x="347" y="281" width="50" height="44" fill="#cb484e"/>
+<rect x="400" y="281" width="50" height="44" fill="#ec892c"/>
+<rect x="453" y="281" width="50" height="44" fill="#eeb42c"/>
+<rect x="506" y="281" width="50" height="44" fill="#55754c"/>
+<rect x="559" y="281" width="50" height="44" fill="#339653"/>
+<rect x="612" y="281" width="50" height="44" fill="#56c3bd"/>
+<rect x="665" y="281" width="50" height="44" fill="#70a0c6"/>
+<rect x="718" y="281" width="50" height="44" fill="#3e56ba"/>
+<rect x="771" y="281" width="50" height="44" fill="#8d81af"/>
+<rect x="824" y="281" width="50" height="44" fill="#62407d"/>
+<rect x="877" y="281" width="50" height="44" fill="#079cbc"/>
+<rect x="930" y="281" width="50" height="44" fill="#bac7cf"/>
+<rect x="983" y="281" width="50" height="44" fill="#45484d"/>
+<rect x="1036" y="281" width="50" height="44" fill="#202123"/>
+<text x="32" y="356" font-size="17" fill="#f3f1e6">GR POSITIVE FILM</text>
+<rect x="241" y="329" width="50" height="44" fill="#7d3f2a"/>
+<rect x="294" y="329" width="50" height="44" fill="#e29466"/>
+<rect x="347" y="329" width="50" height="44" fill="#e44036"/>
+<rect x="400" y="329" width="50" height="44" fill="#ff890a"/>
+<rect x="453" y="329" width="50" height="44" fill="#ffb905"/>
+<rect x="506" y="329" width="50" height="44" fill="#587a45"/>
+<rect x="559" y="329" width="50" height="44" fill="#2ca152"/>
+<rect x="612" y="329" width="50" height="44" fill="#54ccc2"/>
+<rect x="665" y="329" width="50" height="44" fill="#76a0ca"/>
+<rect x="718" y="329" width="50" height="44" fill="#4450c8"/>
+<rect x="771" y="329" width="50" height="44" fill="#987ead"/>
+<rect x="824" y="329" width="50" height="44" fill="#6d3a7f"/>
+<rect x="877" y="329" width="50" height="44" fill="#00a3cd"/>
+<rect x="930" y="329" width="50" height="44" fill="#c7c7c7"/>
+<rect x="983" y="329" width="50" height="44" fill="#4a4a4a"/>
+<rect x="1036" y="329" width="50" height="44" fill="#212121"/>
+<text x="32" y="404" font-size="17" fill="#f3f1e6">GR NEGATIVE FILM</text>
+<rect x="241" y="377" width="50" height="44" fill="#754433"/>
+<rect x="294" y="377" width="50" height="44" fill="#d89a71"/>
+<rect x="347" y="377" width="50" height="44" fill="#cb5142"/>
+<rect x="400" y="377" width="50" height="44" fill="#ee902e"/>
+<rect x="453" y="377" width="50" height="44" fill="#f3ba2f"/>
+<rect x="506" y="377" width="50" height="44" fill="#5d744a"/>
+<rect x="559" y="377" width="50" height="44" fill="#3f9055"/>
+<rect x="612" y="377" width="50" height="44" fill="#6bbdb1"/>
+<rect x="665" y="377" width="50" height="44" fill="#839db6"/>
+<rect x="718" y="377" width="50" height="44" fill="#4b53a6"/>
+<rect x="771" y="377" width="50" height="44" fill="#99829e"/>
+<rect x="824" y="377" width="50" height="44" fill="#68416e"/>
+<rect x="877" y="377" width="50" height="44" fill="#1b93ac"/>
+<rect x="930" y="377" width="50" height="44" fill="#cdc6be"/>
+<rect x="983" y="377" width="50" height="44" fill="#4d4946"/>
+<rect x="1036" y="377" width="50" height="44" fill="#22211f"/>
+<text x="32" y="452" font-size="17" fill="#f3f1e6">5207 DAYLIGHT</text>
+<rect x="241" y="425" width="50" height="44" fill="#784033"/>
+<rect x="294" y="425" width="50" height="44" fill="#db9573"/>
+<rect x="347" y="425" width="50" height="44" fill="#d34946"/>
+<rect x="400" y="425" width="50" height="44" fill="#f5882d"/>
+<rect x="453" y="425" width="50" height="44" fill="#fab22c"/>
+<rect x="506" y="425" width="50" height="44" fill="#5e754b"/>
+<rect x="559" y="425" width="50" height="44" fill="#3c9555"/>
+<rect x="612" y="425" width="50" height="44" fill="#63c4b3"/>
+<rect x="665" y="425" width="50" height="44" fill="#7da1bb"/>
+<rect x="718" y="425" width="50" height="44" fill="#4658ac"/>
+<rect x="771" y="425" width="50" height="44" fill="#9683a3"/>
+<rect x="824" y="425" width="50" height="44" fill="#674172"/>
+<rect x="877" y="425" width="50" height="44" fill="#119cb1"/>
+<rect x="930" y="425" width="50" height="44" fill="#c9c6c1"/>
+<rect x="983" y="425" width="50" height="44" fill="#4a4947"/>
+<rect x="1036" y="425" width="50" height="44" fill="#22211f"/>
+<text x="32" y="503" font-size="15" fill="#bcc8bd">Neutral base  /  Strength 100%  /  Contrast 0  /  Grain 0</text>
+</g>
+</svg>
