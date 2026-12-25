@@ -1,0 +1,5 @@
+batch,ratio,width,height,jpegs,exif_size_matches,recipe_comments
+A,3:2,4896,3264,2,2,0
+A,65:24,4896,1808,2,2,0
+B,65:24,4896,1808,4,4,0
+C,2.35:1,4896,2080,26,26,26
