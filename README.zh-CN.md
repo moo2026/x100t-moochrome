@@ -1,4 +1,4 @@
-![MooChrome by moo — 富士 X100T 机顶与机背按键图，橙色标出 Fn1、电源拨杆和后拨盘中央。屏幕内是 65:24 日落插画。](docs/cover.svg)
+![MooChrome by moo — 富士 X100T 机顶与机背按键图，橙色标出 Fn1、电源拨杆和后拨盘中央。屏幕内是 65:24 日落插画。](docs/cover.svg?v=13)
 
 **[English](README.md)**　·　**[下载 ZIP](https://github.com/moo2026/x100t-moochrome/archive/refs/heads/main.zip)**　·　[单文件试色页](index.html)　·　[真机记录](docs/field-notes.md)　·　[研究笔记](docs/research.md)
 
@@ -30,7 +30,7 @@
 
 沿着同一列往下看，比较每款风格如何改变这个颜色。第一行是合成色卡原色，后 13 行均由试色页按 v1.0.3 参数计算，**强度 100%，对比度和颗粒均为 0**。
 
-![每行 16 个色块，依次是输入原色、REALA ACE、经典负片、怀旧负片、800T 霓虹夜色、GR 正片、GR 负片、5207 日光电影、ETERNA、漂白效果、ACROS、Portra 400、Ektar 100 和 Gold 200。](docs/looks.svg)
+![每行 16 个色块，依次是输入原色、REALA ACE、经典负片、怀旧负片、800T 霓虹夜色、GR 正片、GR 负片、5207 日光电影、ETERNA、漂白效果、ACROS、Portra 400、Ektar 100 和 Gold 200。](docs/looks.svg?v=13)
 
 网页用中性基准近似呈现公开的色彩参数。机内色调曲线、曝光和白平衡都会影响实际成片。[查看调色原理](docs/research.md)
 

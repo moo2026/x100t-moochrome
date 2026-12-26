@@ -1,4 +1,4 @@
-![MooChrome by moo — Fujifilm X100T top and rear views, with Fn1, the power switch and rear dial highlighted. The LCD shows an illustrated 65:24 sunset.](docs/cover.svg)
+![MooChrome by moo — Fujifilm X100T top and rear views, with Fn1, the power switch and rear dial highlighted. The LCD shows an illustrated 65:24 sunset.](docs/cover.svg?v=13)
 
 **[简体中文](README.zh-CN.md)**　·　**[Download ZIP](https://github.com/moo2026/x100t-moochrome/archive/refs/heads/main.zip)**　·　[Single HTML file](index.html)　·　[Field notes](docs/field-notes.md)　·　[Research](docs/research.md)
 
@@ -30,7 +30,7 @@ The workbench first centers the image in a landscape 3:2 frame up to 4896 × 326
 
 Read down each column to compare the same color. The first row shows the synthetic input. MooChrome rendered the 13 v1.0.3 previews at **100% strength, zero contrast adjustment and zero grain**.
 
-![Sixteen samples per row, from the input through REALA ACE, Classic Neg., Nostalgic Neg., 800T Neon Night, GR Positive, GR Negative, 5207 Daylight, ETERNA, Bleach Bypass, ACROS, Portra 400, Ektar 100 and Gold 200.](docs/looks.svg)
+![Sixteen samples per row, from the input through REALA ACE, Classic Neg., Nostalgic Neg., 800T Neon Night, GR Positive, GR Negative, 5207 Daylight, ETERNA, Bleach Bypass, ACROS, Portra 400, Ektar 100 and Gold 200.](docs/looks.svg?v=13)
 
 The preview applies published color adjustments to a neutral base. In-camera tone curves, exposure and white balance can change the result. [How the color model works](docs/research.md)
 
