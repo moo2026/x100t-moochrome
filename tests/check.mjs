@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
@@ -53,9 +54,10 @@ console.log('PASS 32 slots, deletion, bounds, checksum rejection and fallback');
 
 const w=144, h=96, image=Buffer.from(Array.from({length:w*h*4},(_,i)=>(i*31+(i>>5))&255));
 W.memory.grow(1);
-function processChart(film,mask) {
+function processChart(film,mask,version=1) {
   bytes(ptr,image.length).set(image);
   settings(film,1,mask);
+  bytes(r,8)[7]=version;
   const size = dims(W.develop(ptr,w,h,1));
   assert.deepEqual(size,[144,56]);
   return Buffer.from(bytes(ptr,144*56*4));
@@ -67,7 +69,60 @@ for (let film=1;film<=7;film++) {
   looks.add(a.toString('base64'));
 }
 assert.equal(looks.size,7);
-console.log('PASS seven distinct outputs and mask-independent crop');
+// Golden outputs from the previous release (4ff79b3), using the input above.
+const golden=['2a0c70970c6d6221','45dcec5a008c0336','dd7c34a0bf5ee95f','74687413d40030da',
+  '1977bfb03cd5bae0','bf87508541df069a','b979df53673c0548'];
+const modern=new Set();
+W.xc_reset(bank);
+for(let film=1;film<=13;film++){
+  const output=processChart(film,1,2);
+  assert.deepEqual(processChart(film,0,2),output);
+  modern.add(output.toString('base64'));
+  if(film<=7){
+    const old=processChart(film,1);
+    assert.equal(createHash('sha256').update(old).digest('hex').slice(0,16),golden[film-1]);
+    assert.equal(output.equals(old),film===1);
+  }
+  if(film===10)for(let j=0;j<output.length;j+=4){
+    assert.equal(output[j],output[j+1]);assert.equal(output[j],output[j+2]);
+  }
+  settings(film,0);bytes(r,8)[7]=2;
+  const gray=bytes(ptr,32*8*4);
+  for(let i=0;i<256;i++)gray.set([i,i,i,255],i*4);
+  assert.equal(W.develop(ptr,32,8,0),32+(8<<16));
+  for(let j=0;j<gray.length;j+=4){
+    assert.equal(gray[j],gray[j+1]);assert.equal(gray[j],gray[j+2]);
+    if(j)assert.ok(gray[j]>=gray[j-4]);
+  }
+  assert.equal(W.xc_put(bank,film,r),1);
+  assert.equal(W.xc_get(bank,film,loaded),1);
+  assert.deepEqual(bytes(loaded,8),bytes(r,8));
+}
+assert.equal(modern.size,13);
+for(const [version,film] of [[0,1],[1,8],[1,13],[2,0],[2,14],[3,1]]){
+  settings(film,0);bytes(r,8)[7]=version;
+  assert.equal(W.develop(ptr,w,h,0),0);
+  assert.equal(W.xc_put(bank,1,r),0);
+}
+console.log('PASS 7 legacy pixel hashes, 13 distinct modern looks, neutral ramps, monochrome and version guards');
+
+// Legacy XC01 with seven slots saved by the 4ff79b3 workbench.
+const legacy=Buffer.alloc(268);
+legacy.write('XC01');legacy.writeUInt32LE(7,4);
+for(let i=0;i<7;i++)legacy.set([1+i,1,1,100,0,0,5,1],8+i*8);
+legacy.set([190, 62, 106, 246],264);
+bytes(bank,268).set(legacy);
+assert.equal(W.xc_check(bank),1);
+assert.equal(W.xc_get(bank,7,loaded),1);
+assert.equal(bytes(loaded,8)[7],1);
+settings(13,1);bytes(r,8)[7]=2;
+assert.equal(W.xc_put(bank,32,r),1);
+assert.equal(Buffer.from(bytes(bank,4)).toString(),'XC02');
+assert.equal(W.xc_get(bank,7,loaded),1);
+assert.equal(bytes(loaded,8)[7],1);
+assert.equal(W.xc_get(bank,32,loaded),1);
+assert.equal(bytes(loaded,8)[7],2);
+console.log('PASS XC01 import and mixed-version XC02 storage');
 
 const rows = file => read('data/'+file+'.csv').trim().split(/\r?\n/).slice(1).map(s=>s.split(','));
 const batches = rows('batches'), labels = rows('looks');
