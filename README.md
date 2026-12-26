@@ -2,15 +2,16 @@
 
 **[简体中文](README.zh-CN.md)**　·　**[Download ZIP](https://github.com/moo2026/x100t-moochrome/archive/refs/heads/main.zip)**　·　[Single HTML file](index.html)　·　[Field notes](docs/field-notes.md)　·　[Research](docs/research.md)
 
-**MooChrome** is an offline film preview for the Fujifilm X100T. Try seven looks on one photo, frame a 65:24 panorama and save up to 32 recipes. Your photos stay in the browser.
+**MooChrome** is an offline film preview for the Fujifilm X100T. Compare **v0.9.8 and v1.0.3** on one photo, explore **13 extended looks**, frame a 65:24 panorama and save up to 32 recipes. Your photos stay in the browser.
 
 The cover maps the [X100T controls](https://fujifilm-dsc.com/en/manual/x100t/parts/parts_camera/index.html). The workbench runs without a camera, SD card or firmware installation.
 
 ## Try a 65:24 crop
 
 1. **Open the workbench.** Unzip the download and open `index.html` in Chrome. For the single-file version, open [index.html](index.html) on GitHub and choose **Download raw file**.
-2. **Pick a frame.** Start with the built-in chart or click **打开本地照片** to load a JPEG or PNG. The default pairs **5207 Daylight** with **65:24**. Switch to **经典负片** (Classic Neg.) to compare the same scene.
-3. **Check the edges.** Click **看裁切成片** for a cropped preview and **导出 JPEG** to save a copy. Hiding the mask leaves the selected crop in place.
+2. **Compare the same frame.** Choose **打开本地照片** to load a JPEG or PNG. Start with **5207 Daylight at 65:24**. Drag the divider or focus it and use the arrow keys. The left half shows v0.9.8 and the right half shows v1.0.3 with the same framing and adjustments.
+3. **Explore the six additions.** For ETERNA, Bleach Bypass, ACROS, Portra 400, Ektar 100 and Gold 200, the left side shows the ungraded input. These looks had no v0.9.8 equivalent. REALA ACE uses identical parameters in both versions.
+4. **Pick an export version.** Turn off 同图对比 to see that version alone. Click 看裁切成片 to check the crop. 导出 JPEG saves the entire crop from the version shown on the button, without the divider or mask.
 
 <details>
 <summary><strong>All seven formats, image sizing and recipe backups</strong></summary>
@@ -21,21 +22,21 @@ The workbench first centers the image in a landscape 3:2 frame up to 4896 × 326
 
 **Controls**　Adjust strength (调色强度), contrast (对比度) and grain (颗粒). Hold 按住看半按遮幅 to simulate a half-press. The mask stays out of the exported pixels.
 
-**Recipes**　Choose R01–R32, then 保存 (save), 读取 (load) or 删除 (delete). Back up with 备份配方库 before moving the HTML file or switching browsers. 导入配方库 replaces all 32 slots after confirmation. The XC01 backup works only in MooChrome.
+**Recipes**　Choose R01–R32, then 保存 (save), 读取 (load) or 删除 (delete). Back up with 备份配方库 before moving the HTML file or switching browsers. 导入配方库 replaces all 32 slots after confirmation. XC02 backups remember each recipe’s profile version. Importing an old XC01 backup restores v0.9.8 looks. Neither format is a camera preset.
 
 </details>
 
-## Seven looks, one chart
+## Thirteen looks, one chart
 
-Read down each column to compare the same color. The first row shows the synthetic input. MooChrome rendered the other seven at **100% strength, zero contrast adjustment and zero grain**.
+Read down each column to compare the same color. The first row shows the synthetic input. MooChrome rendered the 13 v1.0.3 previews at **100% strength, zero contrast adjustment and zero grain**.
 
-![Sixteen samples per row, from the input through REALA ACE, Classic Neg., Nostalgic Neg., 800T Neon Night, GR Positive, GR Negative and 5207 Daylight.](docs/looks.svg)
+![Sixteen samples per row, from the input through REALA ACE, Classic Neg., Nostalgic Neg., 800T Neon Night, GR Positive, GR Negative, 5207 Daylight, ETERNA, Bleach Bypass, ACROS, Portra 400, Ektar 100 and Gold 200.](docs/looks.svg)
 
 The preview applies published color adjustments to a neutral base. In-camera tone curves, exposure and white balance can change the result. [How the color model works](docs/research.md)
 
 ## Field notes · 34 JPEGs
 
-One **X100T running 1.11** captured these shots with the unmodified [X100T-Custom v0.9.8](https://github.com/ierlu888-wq/X100T-Custom/releases/tag/v0.9.8) community release. This separate test checked the camera's JPEG dimensions and recipe tags.
+One **X100T running 1.11** captured these shots with the unmodified [X100T-Custom v0.9.8](https://github.com/ierlu888-wq/X100T-Custom/releases/tag/v0.9.8) community release. These observations cover only v0.9.8. The new v1.0.3 previews have not been matched to camera JPEGs.
 
 | Frame | Main JPEG | EXIF size matches | Recipe tags |
 |:---|---:|---:|---:|
