@@ -24,6 +24,7 @@ static void transform(Byte *p,const short *m,const short *c,const XcRecipe *r,Wo
         int l=q10(306*R+601*G+117*B);
         sumU+=-173*R-339*G+512*B;
         sumV+=512*R-429*G-83*B;
+        if(r->film>=8 && r->film<=10)l=xc_tone[r->film-8][l];
         l=mix(y,l,r->strength);
         l+=((l-128)*(r->contrast-5))/32;
         if(r->grain){
@@ -33,13 +34,15 @@ static void transform(Byte *p,const short *m,const short *c,const XcRecipe *r,Wo
         p[j]=(Byte)clip8(l);
     }
     int cb=(sumU+1024)>>11,cr=(sumV+1024)>>11;
+    // ACROS uses a monochrome baseline in camera. Desaturate before blending.
+    if(r->film==10)cb=cr=0;
     p[2]=(Byte)mix(p[2],clip8(128+q10(c[0]*cb+c[1]*cr)),r->strength);
     p[3]=(Byte)mix(p[3],clip8(128+q10(c[2]*cb+c[3]*cr)),r->strength);
 }
 Word xc_process(const XcRecipe *r,Byte *data,Word cap,Word w,Word h,Word pitch){
     if(!xc_valid(r))return 0;
     XcRecipe active=*r;
-    Word id=active.film-1;
+    Word id=active.film-1+(active.version==2?7:0);
     const short *m=xc_colors[id],*c=m+9;
     Word dim=photo_apply(data,cap,w,h,pitch,active.ratio);
     if(!dim)return 0;
