@@ -17,15 +17,19 @@ For example, 4896 × 24 / 65 gives a height of about 1807.75 pixels. [photo.c](.
 
 ## Color and framing · 试色与遮幅
 
-[profiles.json](../src/profiles.json) adapts the seven matrix and chroma delta sets in DISPLAY order from ierlu888-wq's X100T-Custom v0.9.8 source archive, v6/build.py. [build.py](../build.py) adds the deltas to identity matrices scaled by 1024. [web.c](../src/web.c) converts RGBA to full-range YCbCr 4:2:2. [custom.c](../src/custom.c) applies the crop, then the RGB and chroma transforms, strength mixing, contrast and deterministic grain. Shared chroma and rounding can affect pixels even at zero strength. The mask is a separate browser overlay. Playback preview shows the cropped pixels once.
+The seven original looks in [profiles.json](../src/profiles.json) use the display order from ierlu888-wq’s [v0.9.8](https://github.com/ierlu888-wq/X100T-Custom/releases/tag/v0.9.8) source, `v6/build.py`. The [v1.0.3 pre-release](https://github.com/ierlu888-wq/X100T-Custom/releases/tag/v1.0.3) source archive, `v24/films23.py`, supplies 13 sets of RGB and chroma deltas. Its first seven raw sets match the old ones. [build.py](../build.py) subtracts each RGB row’s sum from the diagonal for the modern set only, then uses identity baselines scaled by 1024. REALA ACE already has zero row sums. No face detection or skin mask is applied.
 
-七组参数按上游菜单显示顺序整理，构建时将差值加到以 1024 为单位的单位矩阵。浏览器先将图像转为全范围 YCbCr 4:2:2，裁切后再计算颜色、强度、对比度和颗粒。相邻像素共用色度，加上舍入误差，强度为零时也可能与原图有细微差异。遮幅单独绘制，预览成片时不再二次裁切。网页未复现机内图像处理器的基础色调，也未测试实际取景器延迟。
+[web.c](../src/web.c) converts the same input to full-range YCbCr 4:2:2 for each pass. [custom.c](../src/custom.c) crops and grades it. We approximate the ETERNA, Bleach Bypass and ACROS adjustments from `v24/tele_tone.c` on 28 equally spaced luminance samples, with linear interpolation. ACROS uses a monochrome base at full strength. The camera’s original tone curves, white balance and sensor response are outside this model. Chroma sharing and rounding can affect pixels at zero strength. The divider and mask only affect the preview.
+
+两版共有的七款风格共用同一组原始参数。新版按上游算法调整矩阵对角线，使中性灰保持中性。REALA ACE 原本就满足条件。网页没有检测人脸，也没有单独处理皮肤。ETERNA、漂白效果和 ACROS 的明暗调整采用等距的 28 点近似曲线，ACROS 在满强度下呈黑白。相机的原厂基础曲线、白平衡和传感器响应会影响实际成片。两侧独立处理同一份输入，移动分界线不会重新调色。
+
+Source archive SHA-256 · v1.0.3 · `bcbe1ceda3aba6c1903d08ae3361fb95f3c1182fe7590fd150dd346089085550`
 
 ## Local library · 本地配方
 
-[bank.c](../src/bank.c) stores a 268-byte snapshot. Four magic bytes XC01 and a little-endian generation counter precede 32 eight-byte records and a little-endian CRC32. Each record holds film, ratio, mask, strength, grain, quality, contrast biased by 5, and format version 1. All zeros mark an empty slot. Two alternating local snapshots let the reader fall back to a valid older copy. A backup contains one snapshot. CRC detects accidental corruption only.
+[bank.c](../src/bank.c) stores a 268-byte snapshot. Four magic bytes XC02 and a little-endian generation counter precede 32 eight-byte records and a little-endian CRC32. Each record holds film, ratio, mask, strength, grain, quality, contrast biased by 5, and profile version (1 for v0.9.8, 2 for v1.0.3). XC01 imports only allow the seven version 1 looks. New saves use separate XC02 keys and leave the legacy snapshots untouched. All zeros mark an empty slot. Two alternating local snapshots let the reader fall back to a valid older copy. A backup contains one snapshot. CRC detects accidental corruption only.
 
-本工具的 32 个位置与相机配方位彼此独立。浏览器交替写入两份快照，优先读取较新的有效副本。每份共 268 字节，包含标识、代数、32 条各 8 字节的记录和 CRC32 校验值。备份只导出当前一份。
+本工具的 32 个位置与相机配方位彼此独立。浏览器交替写入两份快照，优先读取较新的有效副本。每份共 268 字节，包含标识、代数、32 条各 8 字节的记录和 CRC32 校验值。备份只导出当前一份。读取时优先使用 XC02，没有有效新版副本时再尝试 XC01。旧配方仍按 v0.9.8 呈现，旧版网页不能读取 XC02。
 
 ## Evidence boundary · 验证范围
 
