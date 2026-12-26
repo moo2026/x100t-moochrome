@@ -18,20 +18,21 @@ function grade(film) {
     assert.match(color,/^#[0-9a-f]{6}$/);
     pixels.set([...Buffer.from(color.slice(1),'hex'),255],i*4);
   }
-  new Uint8Array(W.memory.buffer,W.recipe.value,8).set([film,0,0,100,0,0,5,1]);
+  new Uint8Array(W.memory.buffer,W.recipe.value,8).set([film,0,0,100,0,0,5,2]);
   assert.equal(W.develop(p,32,8,0),32+(8<<16));
   return samples.map((_,i)=>'#'+Buffer.from(pixels.subarray(8*i,8*i+3)).toString('hex'));
 }
 const rows = [samples,...profiles.map((_,i)=>grade(i+1))];
-assert.equal(new Set(rows.map(row=>row.join())).size,8);
+assert.equal(new Set(rows.map(row=>row.join())).size,14);
 // Keep profile order aligned with the selector. Abbreviate long names for phones.
-const labels = ['INPUT', 'REALA ACE', 'Classic Neg.', 'Nostalgic Neg.', '800T', 'GR Positive', 'GR Negative', '5207'];
+const labels = ['INPUT', 'REALA ACE', 'Classic Neg.', 'Nostalgic Neg.', '800T', 'GR Positive', 'GR Negative', '5207',
+  'ETERNA', 'Bleach Bypass', 'ACROS', 'Portra 400', 'Ektar 100', 'Gold 200'];
 assert.equal(labels.length,rows.length);
 const svg = [
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 492" width="1120" height="492">',
-  '<title>MooChrome — synthetic input and seven WebAssembly outputs</title>',
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 810" width="1120" height="810">',
+  '<title>MooChrome — synthetic input and thirteen v1.0.3 WebAssembly outputs</title>',
   '<desc>Sixteen matching samples per row. Strength 100%, contrast 0, grain 0.</desc>',
-  '<rect width="1120" height="492" fill="#000"/>',
+  '<rect width="1120" height="810" fill="#000"/>',
   '<g font-family="Helvetica Neue,Arial,sans-serif" font-size="26" font-weight="bold">'
 ];
 for (let row=0;row<rows.length;row++) {
