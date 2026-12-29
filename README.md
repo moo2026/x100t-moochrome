@@ -6,6 +6,14 @@
 
 MooChrome studies how the X100T frames, saves and plays back still photographs. The imaging code is experimental. **There is no installable MooChrome firmware in this repository.**
 
+## Framing in motion
+
+<p align="center">
+  <img src="framing-demo.gif" width="100%" alt="Illustration of three X100T framing modes: 3:2, 65:24 and 2.35:1. The image width stays fixed while the crop height changes." />
+</p>
+
+The animation compares the recorded JPEG dimensions using a single illustrated scene. It is a framing illustration, **not camera footage or a demonstration of installable MooChrome firmware**. [MP4 video (silent, 8 s)](framing-demo.mp4) · [Render source](render-framing-demo.py)
+
 ## What the camera recorded
 
 One X100T running [X100T-Custom v0.9.8](https://github.com/ierlu888-wq/X100T-Custom/releases/tag/v0.9.8) with a 16 GB FAT32 card produced 34 JPEGs. EXIF dimensions agreed with the main image in all 34.

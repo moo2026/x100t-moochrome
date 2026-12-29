@@ -6,6 +6,14 @@
 
 MooChrome 关注 X100T 的取景、拍摄、保存和回放。影像代码仍在研究中，**仓库尚无可安装的 MooChrome 固件**。
 
+## 动态取景演示
+
+<p align="center">
+  <img src="framing-demo.gif" width="100%" alt="X100T 的三种画幅示意：3:2、65:24、2.35:1，画面宽度保持不变，裁切高度随画幅变化。" />
+</p>
+
+用同一张原创插画对照公开记录中的 JPEG 实际尺寸，仅用于解释画幅差异，**并非相机实拍录像，也不是可安装 MooChrome 固件的演示**。[MP4 视频（静音，8 秒）](framing-demo.mp4) · [演示生成脚本](render-framing-demo.py)
+
 ## 真机拍到了什么
 
 一台原厂固件 1.11 的 X100T，搭配一张 16 GB FAT32 卡和 [X100T-Custom v0.9.8 原版](https://github.com/ierlu888-wq/X100T-Custom/releases/tag/v0.9.8)，共拍摄 34 张 JPEG。每张主图的实际宽高都与 EXIF 记录一致。
